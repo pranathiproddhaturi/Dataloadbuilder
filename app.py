@@ -63,6 +63,32 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# Clicking a "Users" / "Persona–Role Map" / "Security Context Values" tile in
+# the empty state re-opens the sidebar (if collapsed), scrolls the matching
+# upload box itself into view, highlights it, and focuses its "Browse files"
+# button — the closest Streamlit gets to "jump to that panel and put you in
+# it". Indexes into the file-uploader widgets in page order (Users, then
+# Persona-Role Map, then Security Context Values) rather than walking the DOM
+# from a label, since the uploader's own testid is the one thing guaranteed
+# stable regardless of what Streamlit wraps around it.
+_GOTO_UPLOAD_JS = (
+    "var sb=document.querySelector('section[data-testid=stSidebar]');"
+    "if(sb&&sb.getAttribute('aria-expanded')==='false'){"
+    "var cc=document.querySelector('[data-testid=collapsedControl]');"
+    "if(cc){(cc.querySelector('button')||cc).click();}"
+    "}"
+    "setTimeout(function(){"
+    "var ups=document.querySelectorAll('[data-testid=stFileUploader]');"
+    "var host=ups[%d];"
+    "if(!host)return;"
+    "host.scrollIntoView({behavior:'smooth',block:'center'});"
+    "host.classList.add('flash-target');"
+    "setTimeout(function(){host.classList.remove('flash-target');},1200);"
+    "var btn=host.querySelector('[data-testid=stFileUploaderDropzone] button');"
+    "if(btn)btn.focus();"
+    "},350);"
+)
+
 _css = Path(__file__).parent / "style.css"
 if _css.exists():
     st.markdown(f"<style>{_css.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
@@ -310,7 +336,7 @@ def _clear_rows():
 with st.sidebar:
     st.markdown('<div class="side-head">Source files</div>', unsafe_allow_html=True)
 
-    st.markdown('<div class="ulabel">Users</div>', unsafe_allow_html=True)
+    st.markdown('<div class="ulabel" id="src-users">Users</div>', unsafe_allow_html=True)
     f_users = st.file_uploader("u", type=["xlsx", "xls", "csv"], key="up_users", label_visibility="collapsed")
     if f_users is not None:
         try:
@@ -321,7 +347,7 @@ with st.sidebar:
             st.error(f"Could not read: {e}", icon="⚠")
 
     st.write("")
-    st.markdown('<div class="ulabel">Persona–Role Map</div>', unsafe_allow_html=True)
+    st.markdown('<div class="ulabel" id="src-roles">Persona–Role Map</div>', unsafe_allow_html=True)
     f_roles = st.file_uploader("r", type=["xlsx", "xls", "csv"], key="up_roles", label_visibility="collapsed")
     if f_roles is not None:
         try:
@@ -346,7 +372,7 @@ with st.sidebar:
         unsafe_allow_html=True)
 
     st.write("")
-    st.markdown('<div class="ulabel">Security Context Values</div>', unsafe_allow_html=True)
+    st.markdown('<div class="ulabel" id="src-ctx">Security Context Values</div>', unsafe_allow_html=True)
     f_ctx = st.file_uploader("c", type=["xlsx", "xls", "csv"], key="up_ctx", label_visibility="collapsed")
     if f_ctx is not None:
         try:
@@ -375,15 +401,18 @@ st.markdown(
 
 if not sources_ready:
     items = [
-        ("Users", bool(ss.users), f"{len(ss.users)} loaded" if ss.users else "awaiting upload"),
-        ("Persona–Role Map", bool(ss.roles), f"{len(ss.roles)} loaded" if ss.roles else "awaiting upload"),
+        ("Users", bool(ss.users), f"{len(ss.users)} loaded" if ss.users else "awaiting upload", 0),
+        ("Persona–Role Map", bool(ss.roles), f"{len(ss.roles)} loaded" if ss.roles else "awaiting upload", 1),
         ("Security Context Values", bool(ss.ctx_list),
-         f"{len(ss.ctx_list)} loaded" if ss.ctx_list else "awaiting upload"),
+         f"{len(ss.ctx_list)} loaded" if ss.ctx_list else "awaiting upload", 2),
     ]
     checks = "".join(
-        f'<div class="chk {"on" if ok else "off"}"><div class="box">✓</div>'
+        f'<div class="chk {"on" if ok else "off"}" role="button" tabindex="0" '
+        f'onclick="{_GOTO_UPLOAD_JS % target}" '
+        f'onkeydown="if(event.key===\'Enter\'||event.key===\' \'){{event.preventDefault();this.click();}}">'
+        f'<div class="box">✓</div>'
         f'<span class="n">{label}</span><span class="meta">{meta}</span></div>'
-        for label, ok, meta in items
+        for label, ok, meta, target in items
     )
     st.markdown(
         f'<div class="empty"><h3>Upload your source files</h3>'
