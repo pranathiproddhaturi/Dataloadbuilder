@@ -1,0 +1,369 @@
+/* =========================================================================
+   Data Access Load Builder — interface styles
+   Neutral greyscale, ink as the only accent, green reserved for "ready".
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap');
+
+:root {
+  --bg:      #FAFAF8;
+  --surface: #FFFFFF;
+  --ink:     #1A1A18;
+  --muted:   #6E6E6A;
+  --faint:   #A5A5A1;
+  --line:    #E9E9E6;
+  --line-2:  #D8D8D4;
+  --soft:    #F5F5F2;
+  --good:    #15803D;
+  --good-bg: #F0FDF4;
+  --warn:    #B45309;
+  --warn-bg: #FFFBEB;
+  --radius:  10px;
+}
+
+html, body, [class*="css"], .stApp {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  font-feature-settings: 'tnum' 1, 'cv05' 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stApp { background: var(--bg); }
+
+.block-container {
+  padding-top: 2.4rem;
+  padding-bottom: 5rem;
+  max-width: 1400px;
+}
+
+#MainMenu, footer, header[data-testid="stHeader"] { visibility: hidden; height: 0; }
+
+/* ---------------------------------------------------------------- sidebar */
+section[data-testid="stSidebar"] {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+section[data-testid="stSidebar"] .block-container { padding-top: 2rem; }
+
+.side-head {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 18px;
+}
+
+.ulabel {
+  font-size: 12.5px;
+  font-weight: 500;
+  margin: 0 0 7px;
+  color: var(--ink);
+}
+
+.ustat {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ustat .tick { color: var(--good); font-weight: 600; }
+
+.side-note {
+  font-size: 11px;
+  color: var(--faint);
+  line-height: 1.6;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* --------------------------------------------------------------- uploader */
+[data-testid="stFileUploader"] > label { display: none; }
+
+[data-testid="stFileUploaderDropzone"] {
+  min-height: 46px;
+  padding: 8px 8px 8px 14px;
+  border-radius: var(--radius);
+  border: 1.5px dashed var(--line-2);
+  background: var(--bg);
+  align-items: center;
+  transition: border-color .15s, background .15s;
+}
+[data-testid="stFileUploaderDropzone"]:hover {
+  border-color: var(--ink);
+  background: var(--soft);
+}
+[data-testid="stFileUploaderDropzoneInstructions"] { display: none; }
+
+[data-testid="stFileUploaderDropzone"] button {
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+  min-height: 0;
+  transition: all .12s;
+}
+[data-testid="stFileUploaderDropzone"] button:hover {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+[data-testid="stFileUploaderFile"] { font-size: 12px; color: var(--muted); padding: 7px 0 0; }
+[data-testid="stFileUploaderFile"] small { color: var(--faint); }
+
+/* ----------------------------------------------------------------- header */
+.hero {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -.028em;
+  line-height: 1.1;
+  margin: 0 0 6px;
+}
+.hero-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+/* ------------------------------------------------------------ empty state */
+.empty {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 32px 36px;
+  max-width: 580px;
+}
+.empty h3 { font-size: 17px; font-weight: 600; margin: 0 0 6px; letter-spacing: -.015em; }
+.empty p  { font-size: 13.5px; color: var(--muted); margin: 0 0 20px; line-height: 1.6; }
+
+.chk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.chk .box {
+  width: 19px; height: 19px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: transparent;
+  flex-shrink: 0;
+  transition: all .15s;
+}
+.chk.on .box { background: var(--good); border-color: var(--good); color: #fff; }
+.chk.off .n  { color: var(--faint); }
+.chk .meta   { margin-left: auto; font-size: 12px; color: var(--faint); }
+
+/* --------------------------------------------------------------- sections */
+.sec {
+  font-size: 15px; font-weight: 600;
+  letter-spacing: -.012em; margin: 0 0 5px;
+}
+.sec-sub {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.6; margin: 0 0 16px; max-width: 74ch;
+}
+
+/* ------------------------------------------------------------------- grid */
+.ghead {
+  font-size: 10.5px; font-weight: 600;
+  color: var(--faint); letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 0 2px 10px;
+  white-space: nowrap;
+}
+.ghead em {
+  font-style: normal; font-weight: 400;
+  text-transform: none; letter-spacing: 0;
+  color: var(--faint); margin-left: 5px;
+}
+
+/* a builder row is the only horizontal block containing a multiselect */
+[data-testid="stHorizontalBlock"]:has([data-testid="stMultiSelect"]) {
+  padding: 7px 8px 3px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--line);
+  transition: background .12s, border-color .12s;
+}
+[data-testid="stHorizontalBlock"]:has([data-testid="stMultiSelect"]):hover {
+  background: var(--soft);
+  border-color: var(--line);
+}
+
+/* a confirmed row is the only horizontal block containing .rowline */
+[data-testid="stHorizontalBlock"]:has(.rowline) {
+  background: var(--good-bg);
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  border-bottom: 1px solid var(--line);
+}
+
+.stat      { font-size: 12px; text-align: center; padding-top: 12px; line-height: 1; }
+.stat.ok   { color: var(--good); }
+.stat.part { color: var(--faint); }
+.stat.idle { color: var(--line-2); }
+.rownum    { font-size: 10.5px; color: var(--faint); text-align: center; margin-top: 5px; }
+
+/* tick-to-confirm button — faint outline until the row is ready, green once it is */
+.tickcol div.stButton > button {
+  padding: 0; font-size: 13px; font-weight: 700;
+  background: transparent; color: var(--line-2);
+  border: 1.5px solid var(--line-2);
+  height: 26px; min-height: 26px; border-radius: 7px; margin-top: 3px;
+  transition: all .12s;
+}
+.tickcol div.stButton > button:enabled {
+  color: var(--good); border-color: var(--good);
+}
+.tickcol div.stButton > button:enabled:hover {
+  background: var(--good); color: #fff;
+}
+
+/* confirmed row: plain-text cells */
+.rowline {
+  font-size: 13px; color: var(--ink); font-weight: 500;
+  padding: 10px 4px; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.vnote {
+  font-size: 11px; color: var(--faint);
+  margin: 5px 0 0 2px; min-height: 15px;
+  display: flex; align-items: center; gap: 7px;
+}
+.lines {
+  background: var(--good-bg); color: var(--good);
+  border-radius: 5px; padding: 1px 7px;
+  font-size: 10.5px; font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- buttons */
+div.stButton > button {
+  border-radius: 9px;
+  font-weight: 500; font-size: 13px;
+  letter-spacing: -.008em;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+  height: 40px;
+  transition: all .12s;
+}
+div.stButton > button:hover:enabled {
+  background: var(--ink); color: var(--surface); border-color: var(--ink);
+}
+div.stButton > button:disabled {
+  background: var(--soft); color: var(--faint);
+  border-color: var(--line); cursor: not-allowed;
+}
+
+div.stDownloadButton > button {
+  border-radius: 9px;
+  font-weight: 600; font-size: 13.5px;
+  letter-spacing: -.008em;
+  border: 1px solid var(--ink);
+  background: var(--ink); color: var(--surface);
+  box-shadow: none; height: 44px;
+  transition: all .12s;
+}
+div.stDownloadButton > button:hover { background: #000; border-color: #000; }
+
+/* row action icons */
+.actcol div.stButton > button {
+  padding: 0; font-size: 12.5px;
+  color: var(--faint);
+  background: transparent; border: 1px solid transparent;
+  height: 40px; min-height: 40px;
+}
+.actcol div.stButton > button:hover:enabled {
+  background: var(--surface); color: var(--ink);
+  border-color: var(--line-2);
+}
+.actcol div.stButton > button:disabled { background: transparent; color: var(--line-2); }
+
+/* ------------------------------------------------------------ help popover */
+[data-testid="stPopover"] > div > button {
+  height: 34px; min-height: 34px;
+  font-size: 12.5px; color: var(--muted);
+  border-radius: 9px; border: 1px solid var(--line-2);
+  background: var(--surface);
+}
+[data-testid="stPopover"] > div > button:hover {
+  background: var(--ink); color: var(--surface); border-color: var(--ink);
+}
+[data-testid="stPopoverBody"] { max-width: 560px; }
+[data-testid="stPopoverBody"] p,
+[data-testid="stPopoverBody"] li,
+[data-testid="stPopoverBody"] td { font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+[data-testid="stPopoverBody"] strong { color: var(--ink); }
+[data-testid="stPopoverBody"] table { font-size: 12.5px; }
+[data-testid="stPopoverBody"] td:first-child {
+  white-space: nowrap; font-weight: 600; color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- selects */
+div[data-baseweb="select"] > div {
+  border-radius: 9px;
+  border: 1px solid var(--line-2);
+  min-height: 40px;
+  background: var(--surface);
+  box-shadow: none;
+}
+div[data-baseweb="select"] > div:hover { border-color: var(--faint); }
+div[data-baseweb="select"] > div:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(26,26,24,.07);
+}
+
+[data-baseweb="tag"] {
+  background: var(--soft) !important;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  font-weight: 500;
+  max-width: 200px;
+}
+[data-baseweb="tag"] span { color: var(--ink) !important; }
+[data-baseweb="tag"] svg  { fill: var(--muted); }
+
+[data-baseweb="popover"] li { font-size: 13px; }
+[data-baseweb="popover"] li:hover { background: var(--soft); }
+
+/* segmented-looking radio */
+[data-testid="stRadio"] > div { gap: 18px; }
+[data-testid="stRadio"] label { font-size: 13px; color: var(--muted); }
+[data-testid="stRadio"] label:hover { color: var(--ink); }
+
+/* ------------------------------------------------------------ load review */
+.flag {
+  background: var(--warn-bg);
+  border: 1px solid #FDE68A;
+  border-radius: 9px;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  color: var(--warn);
+  margin: 0 0 14px;
+}
+
+/* ------------------------------------------------------------------- misc */
+hr { margin: 1.8rem 0 1.5rem; border: none; border-top: 1px solid var(--line); }
+
+[data-testid="stExpander"] {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+[data-testid="stExpander"] summary { font-size: 13px; font-weight: 500; color: var(--ink); }
+[data-testid="stElementToolbar"] { display: none; }
+[data-testid="stCaptionContainer"] { color: var(--faint); font-size: 12px; }
+[data-testid="stDataFrame"] { border-radius: 10px; }
